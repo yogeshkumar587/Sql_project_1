@@ -25,19 +25,18 @@ This project is designed to demonstrate SQL skills and techniques typically used
 ```sql
 CREATE DATABASE Sql_project_1;
 
-CREATE TABLE retail_sales_clean
-(
+CREATE TABLE retail_sales_clean (
     transactions_id INT PRIMARY KEY,
-    sale_date DATE,	
-    sale_time TIME,
-    customer_id INT,	
-    gender VARCHAR(10),
-    age INT,
-    category VARCHAR(35),
-    quantity INT,
-    price_per_unit FLOAT,	
-    cogs FLOAT,
-    total_sale FLOAT
+    sale_date DATE NOT NULL,
+    sale_time TIME NOT NULL,
+    customer_id INT NOT NULL,
+    gender VARCHAR(10) NOT NULL,
+    age INT NULL,
+    category VARCHAR(20) NOT NULL,
+    quantity INT NULL,
+    price_per_unit DECIMAL(10,2) NULL,
+    cogs DECIMAL(10,2) NULL,
+    total_sale DECIMAL(10,2) NULL
 );
 ```
 
