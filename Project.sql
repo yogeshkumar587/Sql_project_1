@@ -1,61 +1,7 @@
-DROP DATABASE sql_project_1;
-
-
 CREATE DATABASE Sql_project_1;
 
 USE Sql_project_1;
-
-CREATE TABLE retail_sales
-( transactions_id	INT PRIMARY KEY,
-sale_date	DATE NOT NULL,
-sale_time	TIME NOT NULL,
-customer_id	INT NOT NULL,
-gender	VARCHAR(15) NOT NULL,
-age	INT NULL,
-category	VARCHAR(20)NOT NULL,
-quantity	INT NULL,
-price_per_unit	DECIMAL(10,2) NULL,
-cogs	DECIMAL(10,2)NULL,
-total_sale DECIMAL(10,2) NULL
-);
-
-SELECT * FROM retail_sales_clean;
- SELECT COUNT(*) From retail_sales;
  
- SHOW CREATE TABLE retail_sales;
- 
- SELECT *
-FROM retail_sales
-WHERE transactions_id IN
-(432,1367,1391,1432,150,845,1150,1845,797,921,679,746,1225);
-
-SELECT
-    COLUMN_NAME,
-    IS_NULLABLE,
-    COLUMN_TYPE
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'retail_sales';
-
-SELECT COUNT(*) AS total_records
-FROM retail_sales;
-
-CREATE TABLE retail_sales_test (
-    transactions_id VARCHAR(50),
-    sale_date VARCHAR(50),
-    sale_time VARCHAR(50),
-    customer_id VARCHAR(50),
-    gender VARCHAR(50),
-    age VARCHAR(50),
-    category VARCHAR(50),
-    quantiy VARCHAR(50),
-    price_per_unit VARCHAR(50),
-    cogs VARCHAR(50),
-    total_sale VARCHAR(50)
-);
-
-SELECT COUNT(*) FROM retail_sales_test;
-
 CREATE TABLE retail_sales_clean (
     transactions_id INT PRIMARY KEY,
     sale_date DATE NOT NULL,
@@ -69,21 +15,6 @@ CREATE TABLE retail_sales_clean (
     cogs DECIMAL(10,2) NULL,
     total_sale DECIMAL(10,2) NULL
 );
-
-INSERT INTO retail_sales_clean
-SELECT
-    CAST(transactions_id AS UNSIGNED),
-    STR_TO_DATE(sale_date, '%Y-%m-%d'),
-    CAST(sale_time AS TIME),
-    CAST(customer_id AS UNSIGNED),
-    gender,
-    CAST(NULLIF(NULLIF(UPPER(TRIM(age)), ''), 'NULL') AS UNSIGNED),
-    category,
-    CAST(NULLIF(NULLIF(UPPER(TRIM(quantiy)), ''), 'NULL') AS UNSIGNED),
-    CAST(NULLIF(NULLIF(UPPER(TRIM(price_per_unit)), ''), 'NULL') AS DECIMAL(10,2)),
-    CAST(NULLIF(NULLIF(UPPER(TRIM(cogs)), ''), 'NULL') AS DECIMAL(10,2)),
-    CAST(NULLIF(NULLIF(UPPER(TRIM(total_sale)), ''), 'NULL') AS DECIMAL(10,2))
-FROM retail_sales_test;
 
 SELECT COUNT(*) AS total_records
 FROM retail_sales_clean;
